@@ -5,6 +5,8 @@ are trending, broken down by role category, location, and time.
 
 **Stack:** Python 3.11, pandas, regex/keyword-based skill extraction, Streamlit + Plotly.
 
+![Dashboard: Overview tab with the top 15 skills and monthly demand for Python](docs/screenshot.png)
+
 > **Note on the data:** `data/job_postings.csv` is a **synthetic dataset**
 > (~2,000 postings, fixed random seed). It is not scraped from a real job
 > board, but it is deliberately structured to mirror real-world job-postings
@@ -78,7 +80,10 @@ job-market-trends/
   data/job_postings.csv     # synthetic postings (generated)
   data/skills_taxonomy.csv  # ~40-skill taxonomy with aliases
   data/processed_skills.csv # long-format extraction output (cached)
-  requirements.txt
+  tests/                    # pytest: AppTest dashboard checks + extraction unit tests
+  docs/screenshot.png       # README screenshot
+  requirements.txt          # pinned runtime dependencies
+  requirements-dev.txt      # + pytest
   README.md
 ```
 
@@ -103,6 +108,25 @@ streamlit run app.py
 ```
 
 This opens the dashboard at `http://localhost:8501`.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+`tests/test_app.py` runs the dashboard headless with Streamlit's `AppTest`
+(no browser needed): the default view has no exceptions, the Data Analyst
+filter gives 412 postings, Data Analyst in Atlanta gives 13 with the "not
+enough postings per skill" notice, an empty role filter gives 0 postings and
+the "No data matches" warning, and every role with all / one / Remote
+locations runs at both ends of every slider without an exception.
+`tests/test_extract_skills.py` checks the keyword matcher (whole words, so
+Java is not JavaScript; aliases; case) and the bundled dataset.
+
+`requirements.txt` pins the versions these tests were last run with. To
+upgrade, bump the pins, run `pytest`, and commit.
 
 ### Regenerating the data from scratch
 
