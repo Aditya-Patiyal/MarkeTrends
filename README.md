@@ -5,6 +5,8 @@ are trending, broken down by role category, location, and time.
 
 **Stack:** Python 3.11, pandas, regex/keyword-based skill extraction, Streamlit + Plotly.
 
+**Live demo:** https://marketrends.onrender.com (free hosting: the first visit after a quiet spell takes about a minute to wake up)
+
 ![Dashboard: Overview tab with the top 15 skills and monthly demand for Python](docs/screenshot.png)
 
 > **Note on the data:** `data/job_postings.csv` is a **synthetic dataset**
@@ -142,6 +144,15 @@ python src/extract_skills.py    # rebuilds data/processed_skills.csv
 The app also runs skill extraction on the fly (cached via `st.cache_data`),
 so `processed_skills.csv` is a convenience artifact for offline inspection,
 not a hard dependency of the dashboard.
+
+## Deployment
+
+The live demo runs on Render as a free Python web service that redeploys on every push to `main`:
+
+- Environment variable: `PYTHON_VERSION=3.11.14` (the version the tests run on)
+- Build command: `pip install -r requirements.txt`
+- Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false`
+- Health check path: `/_stcore/health`
 
 ## Extending this project
 
