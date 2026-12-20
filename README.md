@@ -82,6 +82,7 @@ job-market-trends/
   data/processed_skills.csv # long-format extraction output (cached)
   tests/                    # pytest: AppTest dashboard checks + extraction unit tests
   docs/screenshot.png       # README screenshot
+  LICENSE                   # MIT
   requirements.txt          # pinned runtime dependencies
   requirements-dev.txt      # + pytest
   README.md
@@ -159,3 +160,7 @@ worth exploring:
 - **Real salary data**: the current `salary_usd` is a synthetic estimate
   (role base pay x location multiplier); a real dataset would let this
   reflect actual market rates.
+
+## License
+
+[MIT](LICENSE) © 2026 Aditya Patiyal
